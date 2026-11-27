@@ -20,10 +20,11 @@
     UNMORTGAGE_RATE: 0.55,
     BULL_RENT_MULT: 1.25,
     BEAR_RENT_MULT: 0.75,
-    STEP_DURATION_SEC: 0.38,
+    STEP_DURATION_SEC: 0.36,
     HOP_HEIGHT: 0.74,
     DICE_GRAVITY: 26.0,
     DICE_RESTITUTION: 0.48,
+    CARD_HEIGHT: 0.16,
   };
 
   const DICE_PROB = {
@@ -31,59 +32,67 @@
     8: 5 / 36, 9: 4 / 36, 10: 3 / 36, 11: 2 / 36, 12: 1 / 36,
   };
 
+  // True, rich, saturated player colors (Red is true crimson-red, not pink)
   const PLAYER_COLORS = [
-    { name: "Red",    hex: "#e11d48", int: 0xe11d48 },
-    { name: "Blue",   hex: "#2563eb", int: 0x2563eb },
-    { name: "Green",  hex: "#16a34a", int: 0x16a34a },
+    { name: "Red",    hex: "#d90429", int: 0xd90429 },
+    { name: "Blue",   hex: "#0050d8", int: 0x0050d8 },
+    { name: "Green",  hex: "#009e3c", int: 0x009e3c },
     { name: "Yellow", hex: "#eab308", int: 0xeab308 },
   ];
 
+  // Rich, vivid zone colors matching classic International Business cards
   const ZONE_COLORS = {
-    crimson: "#dc2626", emerald: "#16a34a", sky: "#0284c7",
-    gold: "#eab308", violet: "#7c3aed", cyan: "#0891b2",
-    orange: "#ea580c", obsidian: "#334155", white: "#f1f5f9",
+    crimson:  "#cc0000",
+    emerald:  "#008a32",
+    sky:      "#0070c9",
+    gold:     "#e69f00",
+    violet:   "#6b21a8",
+    cyan:     "#00838f",
+    orange:   "#d9480f",
+    obsidian: "#1e293b",
+    white:    "#f1f5f9",
   };
 
   const FIXED_TILES = {
-    0:  { type: "start",     name: "START",           sub: "Collect $2,000", accent: "#dc2626" },
-    7:  { type: "fortune",   name: "FORTUNE",         sub: "CHANCE #7",      accent: "#f59e0b" },
-    9:  { type: "detention", name: "DETENTION",       sub: "JAIL #9",        accent: "#ea580c" },
+    0:  { type: "start",     name: "START",           sub: "Collect $2,000", accent: "#cc0000" },
+    7:  { type: "fortune",   name: "FORTUNE",         sub: "CHANCE #7",      accent: "#e69f00" },
+    9:  { type: "detention", name: "DETENTION",       sub: "JAIL #9",        accent: "#d9480f" },
     11: { type: "event",     name: "GLOBAL EVENT",    sub: "UNO #11",        accent: "#1d4ed8" },
-    14: { type: "tax",       name: "TRAVELLING DUTY", sub: "Pay $1,000",     amount: 1000, accent: "#475569" },
-    18: { type: "gala",      name: "NETWORKING GALA", sub: "+$1,000 Bonus",  accent: "#7c3aed" },
-    20: { type: "fortune",   name: "FORTUNE",         sub: "CHANCE #20",     accent: "#f59e0b" },
-    23: { type: "tax",       name: "CUSTOM DUTY",     sub: "Pay $1,500",     amount: 1500, accent: "#475569" },
-    27: { type: "resort",    name: "GLOBAL RESORT",   sub: "VIP RESORT",     accent: "#0284c7" },
+    14: { type: "tax",       name: "TRAVELLING DUTY", sub: "Pay $1,000",     amount: 1000, accent: "#334155" },
+    18: { type: "gala",      name: "NETWORKING GALA", sub: "+$1,000 Bonus",  accent: "#6b21a8" },
+    20: { type: "fortune",   name: "FORTUNE",         sub: "CHANCE #20",     accent: "#e69f00" },
+    23: { type: "tax",       name: "CUSTOM DUTY",     sub: "Pay $1,500",     amount: 1500, accent: "#334155" },
+    27: { type: "resort",    name: "GLOBAL RESORT",   sub: "VIP RESORT",     accent: "#0070c9" },
     32: { type: "event",     name: "GLOBAL EVENT",    sub: "UNO #32",        accent: "#1d4ed8" },
   };
 
   const DEED_POOL = [
-    { type: "deed",    name: "Singapore",   zone: "crimson",  art: "skyline",  sky: ["#38bdf8", "#fef08a"], flag: ["#ef4444", "#ffffff"],            price: 3000, baseRent: 350, officeCost: 1000, towerCost: 3000 },
-    { type: "deed",    name: "Malaysia",    zone: "crimson",  art: "twins",    sky: ["#60a5fa", "#fde68a"], flag: ["#1d4ed8", "#ef4444", "#ffffff"], price: 1500, baseRent: 220, officeCost: 600,  towerCost: 1800 },
-    { type: "deed",    name: "China",       zone: "crimson",  art: "pagoda",   sky: ["#fb923c", "#fef08a"], flag: ["#dc2626", "#facc15"],            price: 4500, baseRent: 500, officeCost: 1400, towerCost: 4200 },
-    { type: "deed",    name: "India",       zone: "emerald",  art: "taj",      sky: ["#38bdf8", "#fed7aa"], flag: ["#f97316", "#ffffff", "#16a34a"], price: 4500, baseRent: 520, officeCost: 1400, towerCost: 4200 },
-    { type: "deed",    name: "Saudi Arabia",zone: "emerald",  art: "spire",    sky: ["#0284c7", "#fde68a"], flag: ["#15803d", "#ffffff"],            price: 5500, baseRent: 620, officeCost: 1600, towerCost: 4800 },
-    { type: "deed",    name: "Brazil",      zone: "emerald",  art: "statue",   sky: ["#0ea5e9", "#bbf7d0"], flag: ["#16a34a", "#facc15", "#1d4ed8"], price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
-    { type: "deed",    name: "Australia",   zone: "sky",      art: "opera",    sky: ["#38bdf8", "#e0f2fe"], flag: ["#1d4ed8", "#ef4444", "#ffffff"], price: 3300, baseRent: 400, officeCost: 1100, towerCost: 3300 },
-    { type: "deed",    name: "England",     zone: "sky",      art: "bigben",   sky: ["#93c5fd", "#fde68a"], flag: ["#ffffff", "#dc2626"],            price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
-    { type: "deed",    name: "France",      zone: "sky",      art: "eiffel",   sky: ["#60a5fa", "#fbcfe8"], flag: ["#2563eb", "#ffffff", "#ef4444"], price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
-    { type: "deed",    name: "Hong Kong",   zone: "gold",     art: "skyline",  sky: ["#312e81", "#fb7185"], flag: ["#dc2626", "#ffffff"],            price: 2000, baseRent: 270, officeCost: 700,  towerCost: 2100 },
-    { type: "deed",    name: "Germany",     zone: "gold",     art: "gate",     sky: ["#60a5fa", "#fde047"], flag: ["#0f172a", "#dc2626", "#facc15"], price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
-    { type: "deed",    name: "Switzerland", zone: "gold",     art: "alps",     sky: ["#38bdf8", "#ffffff"], flag: ["#dc2626", "#ffffff"],            price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
-    { type: "deed",    name: "Mexico",      zone: "violet",   art: "mayan",    sky: ["#f59e0b", "#fef08a"], flag: ["#16a34a", "#ffffff", "#dc2626"], price: 4000, baseRent: 470, officeCost: 1300, towerCost: 3900 },
-    { type: "deed",    name: "Italy",       zone: "violet",   art: "colosseum",sky: ["#38bdf8", "#fed7aa"], flag: ["#16a34a", "#ffffff", "#ef4444"], price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
-    { type: "deed",    name: "Canada",      zone: "violet",   art: "cnTower",  sky: ["#60a5fa", "#e0f2fe"], flag: ["#dc2626", "#ffffff", "#dc2626"], price: 4000, baseRent: 470, officeCost: 1300, towerCost: 3900 },
-    { type: "deed",    name: "Japan",       zone: "cyan",     art: "fuji",     sky: ["#f472b6", "#fef08a"], flag: ["#ffffff", "#dc2626"],            price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
-    { type: "deed",    name: "Egypt",       zone: "cyan",     art: "pyramid",  sky: ["#f97316", "#fde047"], flag: ["#dc2626", "#ffffff", "#0f172a"], price: 3200, baseRent: 390, officeCost: 1000, towerCost: 3000 },
-    { type: "deed",    name: "Iran",        zone: "cyan",     art: "arch",     sky: ["#38bdf8", "#fde68a"], flag: ["#16a34a", "#ffffff", "#dc2626"], price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
-    { type: "deed",    name: "USA",         zone: "orange",   art: "liberty",  sky: ["#2563eb", "#93c5fd"], flag: ["#1d4ed8", "#dc2626", "#ffffff"], price: 8500, baseRent: 980, officeCost: 2400, towerCost: 7200 },
-    { type: "deed",    name: "Iraq",        zone: "orange",   art: "dome",     sky: ["#0ea5e9", "#fde68a"], flag: ["#dc2626", "#ffffff", "#0f172a"], price: 5000, baseRent: 560, officeCost: 1500, towerCost: 4500 },
-    { type: "deed",    name: "Spain",       zone: "orange",   art: "palace",   sky: ["#fb923c", "#fef08a"], flag: ["#dc2626", "#facc15", "#dc2626"], price: 3600, baseRent: 430, officeCost: 1200, towerCost: 3600 },
-    { type: "deed",    name: "Petroleum",   zone: "obsidian", art: "oilrig",   sky: ["#1e293b", "#f59e0b"], flag: ["#0f172a", "#f59e0b"],            price: 5500, baseRent: 640, officeCost: 1700, towerCost: 5100 },
-    { type: "deed",    name: "Satellite",   zone: "obsidian", art: "dish",     sky: ["#0f172a", "#38bdf8"], flag: ["#1e293b", "#38bdf8"],            price: 2000, baseRent: 280, officeCost: 700,  towerCost: 2100 },
-    { type: "deed",    name: "Roadways",    zone: "obsidian", art: "bus",      sky: ["#64748b", "#fde68a"], flag: ["#334155", "#fbbf24"],            price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
-    { type: "utility", name: "Railways",    zone: "white",    art: "train",    sky: ["#38bdf8", "#e0f2fe"], flag: ["#0284c7", "#ffffff"],            price: 9500, baseRent: 1100 },
-    { type: "utility", name: "Airways",     zone: "white",    art: "plane",    sky: ["#0ea5e9", "#bae6fd"], flag: ["#0ea5e9", "#ffffff"],            price: 10500, baseRent: 1250 },
+    { type: "deed",    name: "Singapore",   zone: "crimson",  art: "skyline",  sky: ["#0284c7", "#f59e0b"], flag: "SG", price: 3000, baseRent: 350, officeCost: 1000, towerCost: 3000 },
+    { type: "deed",    name: "Malaysia",    zone: "crimson",  art: "twins",    sky: ["#1d4ed8", "#38bdf8"], flag: "MY", price: 1500, baseRent: 220, officeCost: 600,  towerCost: 1800 },
+    { type: "deed",    name: "China",       zone: "crimson",  art: "pagoda",   sky: ["#b91c1c", "#f59e0b"], flag: "CN", price: 4500, baseRent: 500, officeCost: 1400, towerCost: 4200 },
+    { type: "deed",    name: "India",       zone: "emerald",  art: "taj",      sky: ["#0284c7", "#fb923c"], flag: "IN", price: 4500, baseRent: 520, officeCost: 1400, towerCost: 4200 },
+    { type: "deed",    name: "Saudi Arabia",zone: "emerald",  art: "spire",    sky: ["#0369a1", "#eab308"], flag: "SA", price: 5500, baseRent: 620, officeCost: 1600, towerCost: 4800 },
+    { type: "deed",    name: "Brazil",      zone: "emerald",  art: "statue",   sky: ["#0284c7", "#4ade80"], flag: "BR", price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
+    { type: "deed",    name: "Australia",   zone: "sky",      art: "opera",    sky: ["#0369a1", "#7dd3fc"], flag: "AU", price: 3300, baseRent: 400, officeCost: 1100, towerCost: 3300 },
+    { type: "deed",    name: "England",     zone: "sky",      art: "bigben",   sky: ["#1e40af", "#f59e0b"], flag: "GB", price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
+    { type: "deed",    name: "France",      zone: "sky",      art: "eiffel",   sky: ["#1d4ed8", "#fb7185"], flag: "FR", price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
+    { type: "deed",    name: "Hong Kong",   zone: "gold",     art: "skyline",  sky: ["#1e1b4b", "#e11d48"], flag: "HK", price: 2000, baseRent: 270, officeCost: 700,  towerCost: 2100 },
+    { type: "deed",    name: "Germany",     zone: "gold",     art: "gate",     sky: ["#1d4ed8", "#facc15"], flag: "DE", price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
+    { type: "deed",    name: "Switzerland", zone: "gold",     art: "alps",     sky: ["#0284c7", "#e0f2fe"], flag: "CH", price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
+    { type: "deed",    name: "Mexico",      zone: "violet",   art: "mayan",    sky: ["#c2410c", "#facc15"], flag: "MX", price: 4000, baseRent: 470, officeCost: 1300, towerCost: 3900 },
+    { type: "deed",    name: "Italy",       zone: "violet",   art: "colosseum",sky: ["#0284c7", "#f59e0b"], flag: "IT", price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
+    { type: "deed",    name: "Canada",      zone: "violet",   art: "cnTower",  sky: ["#1d4ed8", "#93c5fd"], flag: "CA", price: 4000, baseRent: 470, officeCost: 1300, towerCost: 3900 },
+    { type: "deed",    name: "Japan",       zone: "cyan",     art: "fuji",     sky: ["#be185d", "#fb923c"], flag: "JP", price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
+    { type: "deed",    name: "Egypt",       zone: "cyan",     art: "pyramid",  sky: ["#c2410c", "#fde047"], flag: "EG", price: 3200, baseRent: 390, officeCost: 1000, towerCost: 3000 },
+    { type: "deed",    name: "Iran",        zone: "cyan",     art: "arch",     sky: ["#0369a1", "#f59e0b"], flag: "IR", price: 2500, baseRent: 320, officeCost: 900,  towerCost: 2700 },
+    { type: "deed",    name: "USA",         zone: "orange",   art: "liberty",  sky: ["#1e3a8a", "#38bdf8"], flag: "US", price: 8500, baseRent: 980, officeCost: 2400, towerCost: 7200 },
+    { type: "deed",    name: "Iraq",        zone: "orange",   art: "dome",     sky: ["#0369a1", "#eab308"], flag: "IQ", price: 5000, baseRent: 560, officeCost: 1500, towerCost: 4500 },
+    { type: "deed",    name: "Spain",       zone: "orange",   art: "palace",   sky: ["#b91c1c", "#facc15"], flag: "ES", price: 3600, baseRent: 430, officeCost: 1200, towerCost: 3600 },
+    { type: "deed",    name: "Petroleum",   zone: "obsidian", art: "oilrig",   sky: ["#0f172a", "#ea580c"], flag: "OIL", price: 5500, baseRent: 640, officeCost: 1700, towerCost: 5100 },
+    { type: "deed",    name: "Satellite",   zone: "obsidian", art: "dish",     sky: ["#020617", "#1d4ed8"], flag: "SAT", price: 2000, baseRent: 280, officeCost: 700,  towerCost: 2100 },
+    { type: "deed",    name: "Roadways",    zone: "obsidian", art: "bus",      sky: ["#334155", "#f59e0b"], flag: "BUS", price: 3500, baseRent: 420, officeCost: 1100, towerCost: 3300 },
+    { type: "utility", name: "Railways",    zone: "white",    art: "train",    sky: ["#0369a1", "#38bdf8"], flag: "TRN", price: 9500, baseRent: 1100 },
+    { type: "utility", name: "Airways",     zone: "white",    art: "plane",    sky: ["#0284c7", "#7dd3fc"], flag: "AIR", price: 10500, baseRent: 1250 },
   ];
 
   const GLOBAL_EVENT_TABLE = {
@@ -260,7 +269,7 @@
     phase: "SETUP", lastRollTotal: 0, bonusRollEarned: false,
     doublesStreak: 0, pendingDebt: null, sfxEnabled: true,
     toastTimer: null, turnTimer: null,
-    setupMode: "ai", // "ai" | "pvp"
+    setupMode: "ai",
     setupTotalPlayers: 2,
     setupBots: 1,
   };
@@ -270,6 +279,7 @@
     canvas: document.getElementById("game-canvas"),
     playersStrip: document.getElementById("players-strip"),
     marketPill: document.getElementById("market-pill"),
+    btnRollDice: document.getElementById("btn-roll-dice"),
     toastBanner: document.getElementById("toast-banner"),
     setupOverlay: document.getElementById("setup-overlay"),
     btnModeAI: document.getElementById("btn-mode-ai"),
@@ -292,7 +302,7 @@
   };
 
   // =========================================================================
-  // 6. THREE.JS 3D SCENE, AUTO-FIT CAMERA, ZOOM & LIGHTING
+  // 6. THREE.JS 3D SCENE, COLOR-ACCURATE LIGHTING & CAMERA
   // =========================================================================
   let scene, camera, renderer, controls, raycaster, boardGroup, dynamicGroup;
   let tileMeshes = [], tileCoords = [], pawnMeshes = [], buildingGroups = [], buildingSprings = [], diceMeshes = [];
@@ -302,12 +312,12 @@
 
   function initThreeScene() {
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xe6effa);
-    scene.fog = new THREE.Fog(0xe6effa, 34, 72);
+    scene.background = new THREE.Color(0xdbe8f8);
+    scene.fog = new THREE.Fog(0xdbe8f8, 55, 115);
 
     const w = el.viewport.clientWidth || window.innerWidth;
     const h = el.viewport.clientHeight || window.innerHeight;
-    camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 120);
+    camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 140);
 
     renderer = new THREE.WebGLRenderer({ canvas: el.canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -315,8 +325,9 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    // LinearToneMapping keeps Reds true red and card artwork vivid without pastel washout
+    renderer.toneMapping = THREE.LinearToneMapping;
+    renderer.toneMappingExposure = 0.96;
 
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -329,11 +340,11 @@
 
     raycaster = new THREE.Raycaster();
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbdcf0, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb6cbe6, 0.62);
     hemiLight.position.set(0, 24, 0);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.12);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.82);
     keyLight.position.set(10, 22, 11);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 2048;
@@ -347,13 +358,13 @@
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.48);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.25);
     fillLight.position.set(-12, 14, -10);
     scene.add(fillLight);
 
     const tableMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(90, 90),
-      new THREE.MeshStandardMaterial({ color: 0xe2ecf7, roughness: 0.88, metalness: 0.04 })
+      new THREE.MeshStandardMaterial({ color: 0xd4e3f5, roughness: 0.9, metalness: 0.02 })
     );
     tableMesh.rotation.x = -Math.PI / 2;
     tableMesh.position.y = -0.45;
@@ -409,13 +420,13 @@
     const outer = edgeSpan / 2 + cornerSize / 2;
     const coords = new Array(36);
     coords[0]  = { x:  outer, z:  outer, w: cornerSize, d: cornerSize, rotY: 0 };
-    for (let i = 1; i <= 8; i++)   coords[i] = { x: edgeSpan / 2 - (i - 0.5) * slotW, z: outer, w: slotW - 0.05, d: cornerSize, rotY: 0 };
+    for (let i = 1; i <= 8; i++)   coords[i] = { x: edgeSpan / 2 - (i - 0.5) * slotW, z: outer, w: slotW - 0.06, d: cornerSize, rotY: 0 };
     coords[9]  = { x: -outer, z:  outer, w: cornerSize, d: cornerSize, rotY: 0 };
-    for (let i = 10; i <= 17; i++) coords[i] = { x: -outer, z: edgeSpan / 2 - (i - 9.5) * slotW, w: slotW - 0.05, d: cornerSize, rotY: Math.PI / 2 };
+    for (let i = 10; i <= 17; i++) coords[i] = { x: -outer, z: edgeSpan / 2 - (i - 9.5) * slotW, w: slotW - 0.06, d: cornerSize, rotY: Math.PI / 2 };
     coords[18] = { x: -outer, z: -outer, w: cornerSize, d: cornerSize, rotY: 0 };
-    for (let i = 19; i <= 26; i++) coords[i] = { x: -edgeSpan / 2 + (i - 18.5) * slotW, z: -outer, w: slotW - 0.05, d: cornerSize, rotY: Math.PI };
+    for (let i = 19; i <= 26; i++) coords[i] = { x: -edgeSpan / 2 + (i - 18.5) * slotW, z: -outer, w: slotW - 0.06, d: cornerSize, rotY: Math.PI };
     coords[27] = { x:  outer, z: -outer, w: cornerSize, d: cornerSize, rotY: 0 };
-    for (let i = 28; i <= 35; i++) coords[i] = { x:  outer, z: -edgeSpan / 2 + (i - 27.5) * slotW, w: slotW - 0.05, d: cornerSize, rotY: -Math.PI / 2 };
+    for (let i = 28; i <= 35; i++) coords[i] = { x:  outer, z: -edgeSpan / 2 + (i - 27.5) * slotW, w: slotW - 0.06, d: cornerSize, rotY: -Math.PI / 2 };
     tileCoords = coords;
   }
 
@@ -423,21 +434,21 @@
     computeTileLayout();
     const rimMesh = new THREE.Mesh(
       new THREE.BoxGeometry(14.35, 0.42, 14.35),
-      new THREE.MeshStandardMaterial({ color: 0xc89b2b, metalness: 0.72, roughness: 0.28 })
+      new THREE.MeshStandardMaterial({ color: 0xb8860b, metalness: 0.65, roughness: 0.3 })
     );
     rimMesh.position.y = -0.23; rimMesh.castShadow = true; rimMesh.receiveShadow = true;
     boardGroup.add(rimMesh);
 
     const deckMesh = new THREE.Mesh(
       new THREE.BoxGeometry(14.0, 0.44, 14.0),
-      new THREE.MeshStandardMaterial({ color: 0x16479e, roughness: 0.46, metalness: 0.06 })
+      new THREE.MeshStandardMaterial({ color: 0x0f3282, roughness: 0.45, metalness: 0.05 })
     );
     deckMesh.position.y = -0.20; deckMesh.receiveShadow = true;
     boardGroup.add(deckMesh);
 
     const centerMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(9.62, 9.62),
-      new THREE.MeshStandardMaterial({ map: createCenterArenaTexture(), roughness: 0.44, metalness: 0.02 })
+      new THREE.MeshStandardMaterial({ map: createCenterArenaTexture(), roughness: 0.45, metalness: 0.02 })
     );
     centerMesh.rotation.x = -Math.PI / 2; centerMesh.position.y = 0.03; centerMesh.receiveShadow = true;
     boardGroup.add(centerMesh);
@@ -452,7 +463,7 @@
     ctx.scale(size / 2048, size / 2048);
 
     const grad = ctx.createRadialGradient(1024, 1024, 120, 1024, 1024, 1480);
-    grad.addColorStop(0, "#24b8f7"); grad.addColorStop(0.58, "#0292da"); grad.addColorStop(1, "#0366a6");
+    grad.addColorStop(0, "#0ea5e9"); grad.addColorStop(0.58, "#0277bd"); grad.addColorStop(1, "#014f86");
     ctx.fillStyle = grad; ctx.fillRect(0, 0, 2048, 2048);
 
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, 2008, 2008);
@@ -466,9 +477,9 @@
     ctx.beginPath(); ctx.moveTo(mid + hubR, mid); ctx.lineTo(2024, mid); ctx.stroke();
 
     function drawQuadrant({ x, y, w, h, tag, title, badgeColor, rows }) {
-      ctx.fillStyle = "rgba(7, 29, 72, 0.88)";
+      ctx.fillStyle = "rgba(7, 24, 62, 0.92)";
       roundRect(ctx, x, y, w, h, 26); ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.78)"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)"; ctx.lineWidth = 4; ctx.stroke();
 
       ctx.fillStyle = badgeColor;
       roundRect(ctx, x + 20, y + 20, w - 40, 62, 14); ctx.fill();
@@ -506,7 +517,7 @@
       ],
     });
     drawQuadrant({
-      x: 2048 - pad - qW, y: pad, w: qW, h: qH, tag: "GLOBAL EVENT (UNO • TILES 11 & 32)", title: "ODD DICE (3,5,7,9,11) — LOSS", badgeColor: "#dc2626",
+      x: 2048 - pad - qW, y: pad, w: qW, h: qH, tag: "GLOBAL EVENT (UNO • TILES 11 & 32)", title: "ODD DICE (3,5,7,9,11) — LOSS", badgeColor: "#cc0000",
       rows: [
         ["3", "Under Investigation", "Go directly to Detention (#9)"],
         ["5", "Audit & Compliance", "Pay $2,500 to Central Reserve"],
@@ -556,170 +567,256 @@
   }
 
   // =========================================================================
-  // 7. HIGH-RES ILLUSTRATED INTERNATIONAL BUSINESS CARD ARTWORK
+  // 7. HD FULL-BLEED 3D CARD ARTWORK & ACCURATE COUNTRY FLAGS
   // =========================================================================
+  function drawCountryFlag(ctx, code, x, y, w, h) {
+    ctx.save();
+    roundRect(ctx, x, y, w, h, 6);
+    ctx.clip();
+
+    const stripes = (cols, vertical = false) => {
+      cols.forEach((c, i) => {
+        ctx.fillStyle = c;
+        if (vertical) ctx.fillRect(x + (i * w) / cols.length, y, w / cols.length + 1, h);
+        else ctx.fillRect(x, y + (i * h) / cols.length, w, h / cols.length + 1);
+      });
+    };
+
+    if (code === "IN") {
+      stripes(["#f97316", "#ffffff", "#15803d"]);
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.14, 0, Math.PI * 2); ctx.stroke();
+    } else if (code === "US") {
+      for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 === 0 ? "#cc0000" : "#ffffff"; ctx.fillRect(x, y + (i * h) / 7, w, h / 7 + 1); }
+      ctx.fillStyle = "#1e3a8a"; ctx.fillRect(x, y, w * 0.45, h * 0.55);
+      ctx.fillStyle = "#ffffff";
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) ctx.fillRect(x + 6 + c * 9, y + 5 + r * 9, 3, 3);
+    } else if (code === "JP") {
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#cc0000"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.28, 0, Math.PI * 2); ctx.fill();
+    } else if (code === "GB") {
+      ctx.fillStyle = "#1e3a8a"; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.moveTo(x + w, y); ctx.lineTo(x, y + h); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(x + w / 2 - 9, y, 18, h); ctx.fillRect(x, y + h / 2 - 9, w, 18);
+      ctx.fillStyle = "#cc0000"; ctx.fillRect(x + w / 2 - 5, y, 10, h); ctx.fillRect(x, y + h / 2 - 5, w, 10);
+    } else if (code === "CH") {
+      ctx.fillStyle = "#cc0000"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(x + w / 2 - 6, y + 10, 12, h - 20); ctx.fillRect(x + w / 2 - 18, y + h / 2 - 6, 36, 12);
+    } else if (code === "BR") {
+      ctx.fillStyle = "#009e3c"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.moveTo(x + w / 2, y + 6); ctx.lineTo(x + w - 8, y + h / 2); ctx.lineTo(x + w / 2, y + h - 6); ctx.lineTo(x + 8, y + h / 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#1e3a8a"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.2, 0, Math.PI * 2); ctx.fill();
+    } else if (code === "CA") {
+      stripes(["#cc0000", "#ffffff", "#cc0000"], true);
+      ctx.fillStyle = "#cc0000"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.18, 0, Math.PI * 2); ctx.fill();
+    } else if (code === "FR") stripes(["#1d4ed8", "#ffffff", "#cc0000"], true);
+    else if (code === "IT") stripes(["#15803d", "#ffffff", "#cc0000"], true);
+    else if (code === "MX") { stripes(["#15803d", "#ffffff", "#cc0000"], true); ctx.fillStyle = "#78350f"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    else if (code === "DE") stripes(["#0f172a", "#cc0000", "#facc15"]);
+    else if (code === "ES") stripes(["#cc0000", "#facc15", "#facc15", "#cc0000"]);
+    else if (code === "EG" || code === "IQ") stripes(["#cc0000", "#ffffff", "#0f172a"]);
+    else if (code === "IR") stripes(["#15803d", "#ffffff", "#cc0000"]);
+    else if (code === "CN") { ctx.fillStyle = "#cc0000"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(x + 20, y + 18, 8, 0, Math.PI * 2); ctx.fill(); }
+    else if (code === "SG") { stripes(["#cc0000", "#ffffff"]); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + 18, y + 14, 7, 0, Math.PI * 2); ctx.fill(); }
+    else if (code === "SA") { ctx.fillStyle = "#15803d"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 14, y + h * 0.62, w - 28, 5); }
+    else if (code === "AU") { ctx.fillStyle = "#1e3a8a"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#cc0000"; ctx.fillRect(x, y, w * 0.45, h * 0.5); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + w * 0.72, y + h * 0.6, 5, 0, Math.PI * 2); ctx.fill(); }
+    else if (code === "MY") { stripes(["#cc0000", "#ffffff", "#cc0000", "#ffffff", "#cc0000"]); ctx.fillStyle = "#1e3a8a"; ctx.fillRect(x, y, w * 0.48, h * 0.56); ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(x + 18, y + 16, 7, 0, Math.PI * 2); ctx.fill(); }
+    else if (code === "HK") { ctx.fillStyle = "#cc0000"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 9, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.fillStyle = "#0f172a"; ctx.fillRect(x, y, w, h); ctx.fillStyle = "#facc15"; ctx.font = "900 22px Arial"; ctx.textAlign = "center"; ctx.fillText(code, x + w / 2, y + h * 0.68); }
+
+    ctx.restore();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; roundRect(ctx, x, y, w, h, 6); ctx.stroke();
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; roundRect(ctx, x, y, w, h, 6); ctx.stroke();
+  }
+
   function drawLandmarkArt(ctx, art, x, y, w, h, skyColors) {
     ctx.save();
-    roundRect(ctx, x, y, w, h, 16);
+    roundRect(ctx, x, y, w, h, 18);
     ctx.clip();
+
+    // Rich scenic sky + sun + clouds + water/ground depth
     const sg = ctx.createLinearGradient(x, y, x, y + h);
-    sg.addColorStop(0, skyColors[0]); sg.addColorStop(1, skyColors[1]);
+    sg.addColorStop(0, skyColors[0]);
+    sg.addColorStop(0.75, skyColors[1]);
+    sg.addColorStop(1, "#0f172a");
     ctx.fillStyle = sg; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = "rgba(255, 250, 210, 0.72)";
-    ctx.beginPath(); ctx.arc(x + w * 0.78, y + h * 0.25, 22, 0, Math.PI * 2); ctx.fill();
-    const gy = y + h * 0.80, cx = x + w / 2;
-    ctx.fillStyle = "#1e293b"; ctx.fillRect(x, gy, w, h - (gy - y));
+
+    // Sun glow
+    const sunG = ctx.createRadialGradient(x + w * 0.78, y + h * 0.24, 6, x + w * 0.78, y + h * 0.24, 62);
+    sunG.addColorStop(0, "rgba(255,255,220,0.95)");
+    sunG.addColorStop(1, "rgba(255,255,220,0)");
+    ctx.fillStyle = sunG; ctx.fillRect(x, y, w, h);
+
+    // Soft clouds
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.beginPath(); ctx.ellipse(x + w * 0.28, y + h * 0.2, 54, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + w * 0.62, y + h * 0.32, 42, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+    const gy = y + h * 0.78, cx = x + w / 2;
+    const waterG = ctx.createLinearGradient(x, gy, x, y + h);
+    waterG.addColorStop(0, "#1e3a8a"); waterG.addColorStop(1, "#0f172a");
+    ctx.fillStyle = waterG; ctx.fillRect(x, gy, w, h - (gy - y));
 
     if (art === "taj") {
-      ctx.fillStyle = "#fffbeb"; ctx.fillRect(cx - 54, gy - 44, 108, 44);
-      ctx.beginPath(); ctx.arc(cx, gy - 44, 34, Math.PI, 0); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(cx, gy - 94); ctx.lineTo(cx - 10, gy - 72); ctx.lineTo(cx + 10, gy - 72); ctx.closePath(); ctx.fill();
-      ctx.fillRect(cx - 72, gy - 80, 12, 80); ctx.fillRect(cx + 60, gy - 80, 12, 80);
-      ctx.fillStyle = "#1e3a8a"; ctx.beginPath(); ctx.arc(cx, gy, 16, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(cx - 88, gy - 12, 176, 14);
+      ctx.fillStyle = "#fffbeb"; ctx.fillRect(cx - 64, gy - 68, 128, 56);
+      ctx.beginPath(); ctx.arc(cx, gy - 68, 42, Math.PI, 0); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, gy - 134); ctx.lineTo(cx - 10, gy - 104); ctx.lineTo(cx + 10, gy - 104); ctx.closePath(); ctx.fill();
+      ctx.fillRect(cx - 86, gy - 108, 14, 98); ctx.fillRect(cx + 72, gy - 108, 14, 98);
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.arc(cx, gy - 12, 22, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fillRect(cx - 22, gy + 4, 44, 34);
     } else if (art === "eiffel") {
-      ctx.fillStyle = "#334155"; ctx.beginPath();
-      ctx.moveTo(cx, y + 18); ctx.lineTo(cx + 52, gy); ctx.lineTo(cx + 26, gy);
-      ctx.lineTo(cx + 12, gy - 32); ctx.lineTo(cx - 12, gy - 32);
-      ctx.lineTo(cx - 26, gy); ctx.lineTo(cx - 52, gy); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(cx - 32, gy - 44, 64, 9); ctx.fillRect(cx - 20, gy - 78, 40, 8);
+      ctx.fillStyle = "#1e293b"; ctx.beginPath();
+      ctx.moveTo(cx, y + 18); ctx.lineTo(cx + 66, gy); ctx.lineTo(cx + 34, gy);
+      ctx.lineTo(cx + 16, gy - 44); ctx.lineTo(cx - 16, gy - 44);
+      ctx.lineTo(cx - 34, gy); ctx.lineTo(cx - 66, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(cx - 42, gy - 58, 84, 11); ctx.fillRect(cx - 24, gy - 104, 48, 10);
     } else if (art === "liberty") {
-      ctx.fillStyle = "#0d9488"; ctx.fillRect(cx - 22, gy - 52, 44, 52);
-      ctx.beginPath(); ctx.moveTo(cx - 16, gy - 52); ctx.lineTo(cx, gy - 94); ctx.lineTo(cx + 16, gy - 52); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, gy - 86, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(cx + 12, gy - 72); ctx.lineTo(cx + 34, gy - 108); ctx.stroke();
-      ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(cx + 36, gy - 114, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f766e"; ctx.fillRect(cx - 26, gy - 68, 52, 68);
+      ctx.beginPath(); ctx.moveTo(cx - 20, gy - 68); ctx.lineTo(cx, gy - 122); ctx.lineTo(cx + 20, gy - 68); ctx.fill();
+      ctx.fillStyle = "#14b8a6"; ctx.beginPath(); ctx.arc(cx, gy - 108, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(cx + 16, gy - 88); ctx.lineTo(cx + 46, gy - 142); ctx.stroke();
+      ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(cx + 48, gy - 150, 14, 0, Math.PI * 2); ctx.fill();
     } else if (art === "pyramid" || art === "mayan") {
-      ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.moveTo(cx - 72, gy); ctx.lineTo(cx - 6, y + 26); ctx.lineTo(cx + 62, gy); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#b45309"; ctx.beginPath(); ctx.moveTo(cx - 6, y + 26); ctx.lineTo(cx + 62, gy); ctx.lineTo(cx + 22, gy); ctx.closePath(); ctx.fill();
-      if (art === "mayan") { ctx.fillStyle = "#78350f"; ctx.fillRect(cx - 22, y + 20, 32, 16); }
+      ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.moveTo(cx - 98, gy); ctx.lineTo(cx - 12, y + 36); ctx.lineTo(cx + 76, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#92400e"; ctx.beginPath(); ctx.moveTo(cx - 12, y + 36); ctx.lineTo(cx + 76, gy); ctx.lineTo(cx + 24, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(cx + 18, gy); ctx.lineTo(cx + 74, y + 84); ctx.lineTo(cx + 116, gy); ctx.closePath(); ctx.fill();
+      if (art === "mayan") { ctx.fillStyle = "#451a03"; ctx.fillRect(cx - 32, y + 30, 40, 20); }
     } else if (art === "opera") {
       ctx.fillStyle = "#ffffff";
-      [-42, -4, 34].forEach((ox, idx) => {
-        ctx.beginPath(); ctx.moveTo(cx + ox - 28, gy); ctx.quadraticCurveTo(cx + ox - 6, y + 26 + idx * 10, cx + ox + 26, gy); ctx.closePath(); ctx.fill();
+      [-58, -6, 46].forEach((ox, idx) => {
+        ctx.beginPath(); ctx.moveTo(cx + ox - 38, gy); ctx.quadraticCurveTo(cx + ox - 8, y + 34 + idx * 14, cx + ox + 36, gy); ctx.closePath(); ctx.fill();
       });
       ctx.fillStyle = "#0284c7"; ctx.fillRect(x, gy, w, h);
     } else if (art === "fuji") {
-      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.moveTo(x - 10, gy); ctx.lineTo(cx, y + 28); ctx.lineTo(x + w + 10, gy); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(cx - 28, y + 66); ctx.lineTo(cx, y + 28); ctx.lineTo(cx + 28, y + 66); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#dc2626"; ctx.fillRect(cx - 34, gy - 44, 10, 44); ctx.fillRect(cx + 24, gy - 44, 10, 44); ctx.fillRect(cx - 46, gy - 50, 92, 10);
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(x - 10, gy); ctx.lineTo(cx, y + 38); ctx.lineTo(x + w + 10, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(cx - 38, y + 92); ctx.lineTo(cx, y + 38); ctx.lineTo(cx + 38, y + 92); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#cc0000"; ctx.fillRect(cx - 46, gy - 62, 13, 62); ctx.fillRect(cx + 33, gy - 62, 13, 62); ctx.fillRect(cx - 62, gy - 70, 124, 14);
     } else if (art === "bigben" || art === "cnTower" || art === "spire") {
-      ctx.fillStyle = "#475569"; ctx.fillRect(cx - 18, y + 36, 36, gy - (y + 36));
-      ctx.beginPath(); ctx.moveTo(cx - 20, y + 36); ctx.lineTo(cx, y + 10); ctx.lineTo(cx + 20, y + 36); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(cx, y + 62, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#334155"; ctx.fillRect(cx - 24, y + 48, 48, gy - (y + 48));
+      ctx.beginPath(); ctx.moveTo(cx - 26, y + 48); ctx.lineTo(cx, y + 12); ctx.lineTo(cx + 26, y + 48); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(cx, y + 84, 16, 0, Math.PI * 2); ctx.fill();
     } else if (art === "colosseum" || art === "gate" || art === "arch" || art === "palace") {
-      ctx.fillStyle = "#d6b88c"; ctx.fillRect(cx - 64, gy - 68, 128, 68);
+      ctx.fillStyle = "#d6b88c"; ctx.fillRect(cx - 86, gy - 92, 172, 92);
       ctx.fillStyle = "#451a03";
-      for (let ax = -46; ax <= 46; ax += 30) { ctx.beginPath(); ctx.arc(cx + ax, gy - 32, 10, Math.PI, 0); ctx.fill(); ctx.fillRect(cx + ax - 10, gy - 32, 20, 32); }
+      for (let ax = -62; ax <= 62; ax += 40) { ctx.beginPath(); ctx.arc(cx + ax, gy - 44, 13, Math.PI, 0); ctx.fill(); ctx.fillRect(cx + ax - 13, gy - 44, 26, 44); }
     } else if (art === "alps") {
-      ctx.fillStyle = "#64748b";
-      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(cx - 34, y + 28); ctx.lineTo(cx + 24, gy); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(cx - 16, gy); ctx.lineTo(cx + 38, y + 20); ctx.lineTo(x + w, gy); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(cx + 16, y + 52); ctx.lineTo(cx + 38, y + 20); ctx.lineTo(cx + 58, y + 52); ctx.fill();
+      ctx.fillStyle = "#475569";
+      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(cx - 46, y + 36); ctx.lineTo(cx + 30, gy); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx - 20, gy); ctx.lineTo(cx + 52, y + 24); ctx.lineTo(x + w, gy); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(cx + 22, y + 72); ctx.lineTo(cx + 52, y + 24); ctx.lineTo(cx + 78, y + 72); ctx.fill();
     } else if (art === "train") {
-      ctx.fillStyle = "#e2e8f0"; roundRect(ctx, cx - 72, gy - 44, 144, 38, 16); ctx.fill();
-      ctx.fillStyle = "#0284c7"; ctx.fillRect(cx - 66, gy - 32, 130, 12);
-      ctx.fillStyle = "#facc15"; ctx.fillRect(cx + 54, gy - 20, 14, 8);
+      ctx.fillStyle = "#f8fafc"; roundRect(ctx, cx - 96, gy - 62, 192, 52, 22); ctx.fill();
+      ctx.fillStyle = "#0284c7"; ctx.fillRect(cx - 86, gy - 46, 172, 16);
+      ctx.fillStyle = "#facc15"; ctx.fillRect(cx + 72, gy - 26, 18, 10);
     } else if (art === "plane") {
-      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(cx, y + h * 0.48, 64, 15, -0.18, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(cx - 12, y + h * 0.48); ctx.lineTo(cx - 42, y + h * 0.18); ctx.lineTo(cx + 8, y + h * 0.44); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(cx + 10, y + h * 0.48); ctx.lineTo(cx - 18, y + h * 0.78); ctx.lineTo(cx + 28, y + h * 0.46); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(cx, y + h * 0.48, 86, 20, -0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx - 16, y + h * 0.48); ctx.lineTo(cx - 56, y + h * 0.16); ctx.lineTo(cx + 12, y + h * 0.44); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx + 14, y + h * 0.48); ctx.lineTo(cx - 24, y + h * 0.80); ctx.lineTo(cx + 38, y + h * 0.46); ctx.fill();
     } else if (art === "oilrig") {
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.moveTo(cx - 28, gy); ctx.lineTo(cx, y + 20); ctx.lineTo(cx + 28, gy); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx - 18, gy - 35); ctx.lineTo(cx + 18, gy - 35); ctx.stroke();
-      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(cx, y + 18, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(cx - 38, gy); ctx.lineTo(cx, y + 26); ctx.lineTo(cx + 38, gy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 24, gy - 50); ctx.lineTo(cx + 24, gy - 50); ctx.stroke();
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(cx, y + 24, 15, 0, Math.PI * 2); ctx.fill();
     } else if (art === "bus") {
-      ctx.fillStyle = "#f59e0b"; roundRect(ctx, cx - 64, gy - 50, 128, 42, 10); ctx.fill();
-      ctx.fillStyle = "#bae6fd"; for (let wx = -52; wx <= 36; wx += 28) ctx.fillRect(cx + wx, gy - 42, 22, 18);
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(cx - 36, gy - 6, 11, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(cx + 36, gy - 6, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f59e0b"; roundRect(ctx, cx - 86, gy - 68, 172, 56, 14); ctx.fill();
+      ctx.fillStyle = "#bae6fd"; for (let wx = -70; wx <= 48; wx += 38) ctx.fillRect(cx + wx, gy - 58, 30, 24);
+      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(cx - 48, gy - 8, 14, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(cx + 48, gy - 8, 14, 0, Math.PI * 2); ctx.fill();
     } else if (art === "dish") {
-      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, y + 60, 42, 0.25 * Math.PI, 1.15 * Math.PI); ctx.stroke();
-      ctx.fillStyle = "#94a3b8"; ctx.fillRect(cx - 8, gy - 44, 16, 44);
-      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cx + 14, y + 48, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, y + 84, 56, 0.25 * Math.PI, 1.15 * Math.PI); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(cx - 10, gy - 60, 20, 60);
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cx + 18, y + 66, 12, 0, Math.PI * 2); ctx.fill();
     } else {
-      [[-64, 58, 24], [-36, 92, 26], [-6, 112, 26], [24, 84, 24], [52, 64, 22]].forEach(([bx, bh, bw], idx) => {
+      [[-86, 82, 32], [-48, 128, 34], [-8, 154, 34], [32, 114, 32], [70, 88, 28]].forEach(([bx, bh, bw], idx) => {
         ctx.fillStyle = idx % 2 === 0 ? "#1e3a8a" : "#0f172a"; ctx.fillRect(cx + bx, gy - bh, bw, bh);
-        ctx.fillStyle = "#fde047"; for (let wy = gy - bh + 8; wy < gy - 10; wy += 14) ctx.fillRect(cx + bx + 5, wy, bw - 10, 6);
+        ctx.fillStyle = "#fde047"; for (let wy = gy - bh + 10; wy < gy - 12; wy += 18) ctx.fillRect(cx + bx + 6, wy, bw - 12, 8);
       });
     }
     ctx.restore();
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 5; roundRect(ctx, x, y, w, h, 16); ctx.stroke();
-  }
-
-  function drawFlagBadge(ctx, colors, x, y, w, h) {
-    ctx.save(); roundRect(ctx, x, y, w, h, 8); ctx.clip();
-    const stripeH = h / colors.length;
-    colors.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(x, y + i * stripeH, w, stripeH + 1); });
-    ctx.restore();
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4; roundRect(ctx, x, y, w, h, 8); ctx.stroke();
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 6; roundRect(ctx, x, y, w, h, 18); ctx.stroke();
   }
 
   function createTileTexture(tile) {
     const isCorner = [0, 9, 18, 27].includes(tile.id);
-    const w = isCorner ? 512 : 384, h = 540;
+    const w = isCorner ? 512 : 440, h = 620;
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");
+
     ctx.fillStyle = tile.mortgaged ? "#fee2e2" : "#ffffff";
     ctx.fillRect(0, 0, w, h);
 
     if (tile.type === "start") {
-      ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 18; ctx.strokeRect(16, 16, w - 32, h - 32);
-      ctx.fillStyle = "#dc2626"; ctx.font = "900 96px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("START", w / 2, 200);
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 42px Arial, Segoe UI, sans-serif"; ctx.fillText("COLLECT $2,000", w / 2, 286); ctx.fillText("AS YOU PASS", w / 2, 338);
-      ctx.fillStyle = "#dc2626"; ctx.fillRect(148, 405, 224, 30);
-      ctx.beginPath(); ctx.moveTo(96, 420); ctx.lineTo(164, 376); ctx.lineTo(164, 464); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#cc0000"; ctx.lineWidth = 22; ctx.strokeRect(18, 18, w - 36, h - 36);
+      ctx.fillStyle = "#cc0000"; ctx.font = "900 106px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("START", w / 2, 220);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 44px Arial, Segoe UI, sans-serif"; ctx.fillText("COLLECT $2,000", w / 2, 316); ctx.fillText("AS YOU PASS", w / 2, 372);
+      ctx.fillStyle = "#cc0000"; ctx.fillRect(154, 456, 226, 36);
+      ctx.beginPath(); ctx.moveTo(92, 474); ctx.lineTo(168, 422); ctx.lineTo(168, 526); ctx.closePath(); ctx.fill();
     } else if (tile.type === "detention") {
-      ctx.fillStyle = "#ea580c"; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#fef3c7"; ctx.fillRect(54, 48, w - 108, 290);
-      ctx.fillStyle = "#334155"; for (let bx = 94; bx <= w - 94; bx += 62) ctx.fillRect(bx, 48, 18, 290);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 10; ctx.strokeRect(54, 48, w - 108, 290);
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 62px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("DETENTION", w / 2, 422);
-      ctx.font = "800 32px Arial, Segoe UI, sans-serif"; ctx.fillText("JAIL • TILE #9", w / 2, 474);
+      ctx.fillStyle = "#d9480f"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#fef3c7"; ctx.fillRect(52, 52, w - 104, 330);
+      ctx.fillStyle = "#334155"; for (let bx = 94; bx <= w - 94; bx += 62) ctx.fillRect(bx, 52, 20, 330);
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 10; ctx.strokeRect(52, 52, w - 104, 330);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 66px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("DETENTION", w / 2, 480);
+      ctx.font = "800 34px Arial, Segoe UI, sans-serif"; ctx.fillText("JAIL • TILE #9", w / 2, 540);
     } else if (tile.type === "gala") {
-      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1e1b4b"); g.addColorStop(1, "#6d28d9");
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1e1b4b"); g.addColorStop(1, "#6b21a8");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      ["#ef4444", "#fde047", "#38bdf8", "#4ade80", "#f472b6"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(82 + i * 86, 86 + (i % 2) * 26, 24, 0, Math.PI * 2); ctx.fill(); });
-      ctx.fillStyle = "#fde047"; ctx.font = "900 56px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("NETWORKING", w / 2, 268); ctx.fillText("GALA", w / 2, 336);
-      ctx.fillStyle = "#86efac"; ctx.font = "900 42px Arial, Segoe UI, sans-serif"; ctx.fillText("+$1,000 BONUS", w / 2, 434);
+      ["#ef4444", "#fde047", "#38bdf8", "#4ade80", "#f472b6"].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(82 + i * 86, 98 + (i % 2) * 30, 28, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = "#fde047"; ctx.font = "900 58px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("NETWORKING", w / 2, 306); ctx.fillText("GALA", w / 2, 378);
+      ctx.fillStyle = "#86efac"; ctx.font = "900 44px Arial, Segoe UI, sans-serif"; ctx.fillText("+$1,000 BONUS", w / 2, 492);
     } else if (tile.type === "resort") {
-      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0284c7"); g.addColorStop(0.62, "#38bdf8"); g.addColorStop(1, "#0369a1");
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0070c9"); g.addColorStop(0.62, "#0ea5e9"); g.addColorStop(1, "#0369a1");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(386, 108, 46, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(130, 178, 186, 112);
-      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(106, 178); ctx.lineTo(223, 106); ctx.lineTo(340, 178); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 60px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("GLOBAL", w / 2, 378); ctx.fillText("RESORT", w / 2, 444);
-      ctx.fillStyle = "#fef08a"; ctx.font = "800 30px Arial, Segoe UI, sans-serif"; ctx.fillText("PASSPORT VIP", w / 2, 496);
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(392, 118, 52, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(130, 204, 196, 128);
+      ctx.fillStyle = "#cc0000"; ctx.beginPath(); ctx.moveTo(106, 204); ctx.lineTo(228, 122); ctx.lineTo(350, 204); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 66px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("GLOBAL", w / 2, 434); ctx.fillText("RESORT", w / 2, 506);
+      ctx.fillStyle = "#fef08a"; ctx.font = "800 32px Arial, Segoe UI, sans-serif"; ctx.fillText("PASSPORT VIP", w / 2, 566);
     } else if (isDeedTile(tile)) {
-      ctx.fillStyle = ZONE_COLORS[tile.zone]; ctx.fillRect(0, 0, w, 104);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 104); ctx.lineTo(w, 104); ctx.stroke();
-      ctx.fillStyle = tile.zone === "white" ? "#0f172a" : "#ffffff"; ctx.font = "900 34px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(tile.zone === "white" ? "UTILITY" : tile.zone.toUpperCase(), w / 2, 66);
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 44px Arial, Segoe UI, sans-serif"; ctx.fillText(tile.name.toUpperCase(), w / 2, 162, w - 26);
-      drawLandmarkArt(ctx, tile.art, 28, 182, w - 56, 178, tile.sky || ["#38bdf8", "#fef08a"]);
-      drawFlagBadge(ctx, tile.flag || ["#1d4ed8", "#f59e0b"], 40, 194, 84, 52);
-      ctx.fillStyle = "#eff6ff"; roundRect(ctx, 44, 382, w - 88, 68, 16); ctx.fill();
-      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.stroke();
-      ctx.fillStyle = "#1d4ed8"; ctx.font = "900 50px Arial, Segoe UI, sans-serif"; ctx.fillText(`$${fmt(tile.price)}`, w / 2, 434);
+      // Classic vivid top color band
+      ctx.fillStyle = ZONE_COLORS[tile.zone]; ctx.fillRect(0, 0, w, 114);
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 114); ctx.lineTo(w, 114); ctx.stroke();
+      ctx.fillStyle = tile.zone === "white" ? "#0f172a" : "#ffffff";
+      ctx.font = "900 38px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(tile.zone === "white" ? "UTILITY" : tile.zone.toUpperCase(), w / 2, 74);
+
+      // Country / Asset Name
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 50px Arial, Segoe UI, sans-serif";
+      ctx.fillText(tile.name.toUpperCase(), w / 2, 178, w - 28);
+
+      // Large HD Landmark Illustration + Accurate Country Flag
+      drawLandmarkArt(ctx, tile.art, 24, 198, w - 48, 232, tile.sky || ["#0284c7", "#f59e0b"]);
+      drawCountryFlag(ctx, tile.flag || "GLB", 38, 212, 98, 60);
+
+      // Crisp Price Pill
+      ctx.fillStyle = "#eff6ff"; roundRect(ctx, 48, 452, w - 96, 76, 18); ctx.fill();
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 6; ctx.stroke();
+      ctx.fillStyle = "#1d4ed8"; ctx.font = "900 54px Arial, Segoe UI, sans-serif";
+      ctx.fillText(`$${fmt(tile.price)}`, w / 2, 508);
+
+      // Owner Banner
       if (tile.ownerIdx !== null && state.players[tile.ownerIdx]) {
         const owner = state.players[tile.ownerIdx];
-        ctx.fillStyle = owner.color; ctx.fillRect(0, h - 64, w, 64);
-        ctx.fillStyle = "#ffffff"; ctx.font = "900 32px Arial, Segoe UI, sans-serif";
-        ctx.fillText(tile.mortgaged ? "MORTGAGED" : `${owner.name.toUpperCase()}${hasCompleteSet(tile.ownerIdx, tile.zone) ? " • 2X" : ""}`, w / 2, h - 20);
+        ctx.fillStyle = owner.color; ctx.fillRect(0, h - 72, w, 72);
+        ctx.fillStyle = "#ffffff"; ctx.font = "900 34px Arial, Segoe UI, sans-serif";
+        ctx.fillText(tile.mortgaged ? "MORTGAGED" : `${owner.name.toUpperCase()}${hasCompleteSet(tile.ownerIdx, tile.zone) ? " • 2X" : ""}`, w / 2, h - 24);
       }
     } else {
-      ctx.fillStyle = tile.accent || "#1d4ed8"; ctx.fillRect(0, 0, w, 114);
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 36px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText(tile.sub || "", w / 2, 72);
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 42px Arial, Segoe UI, sans-serif";
-      tile.name.split(" ").forEach((word, idx) => ctx.fillText(word, w / 2, 186 + idx * 48, w - 24));
-      ctx.fillStyle = tile.type === "fortune" ? "#facc15" : tile.type === "event" ? "#2563eb" : "#ef4444";
-      ctx.beginPath(); ctx.arc(w / 2, 356, 82, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 7; ctx.stroke();
-      ctx.fillStyle = tile.type === "fortune" ? "#0f172a" : "#ffffff"; ctx.font = "900 66px Arial, Segoe UI, sans-serif";
-      ctx.fillText(tile.type === "fortune" ? "?" : tile.type === "event" ? "UNO" : "$", w / 2, 378);
-      if (tile.amount) { ctx.fillStyle = "#dc2626"; ctx.font = "900 48px Arial, Segoe UI, sans-serif"; ctx.fillText(`-$${fmt(tile.amount)}`, w / 2, 502); }
+      ctx.fillStyle = tile.accent || "#1d4ed8"; ctx.fillRect(0, 0, w, 124);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 38px Arial, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText(tile.sub || "", w / 2, 78);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 46px Arial, Segoe UI, sans-serif";
+      tile.name.split(" ").forEach((word, idx) => ctx.fillText(word, w / 2, 206 + idx * 52, w - 24));
+      ctx.fillStyle = tile.type === "fortune" ? "#facc15" : tile.type === "event" ? "#1d4ed8" : "#cc0000";
+      ctx.beginPath(); ctx.arc(w / 2, 404, 92, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 8; ctx.stroke();
+      ctx.fillStyle = tile.type === "fortune" ? "#0f172a" : "#ffffff"; ctx.font = "900 72px Arial, Segoe UI, sans-serif";
+      ctx.fillText(tile.type === "fortune" ? "?" : tile.type === "event" ? "UNO" : "$", w / 2, 428);
+      if (tile.amount) { ctx.fillStyle = "#cc0000"; ctx.font = "900 54px Arial, Segoe UI, sans-serif"; ctx.fillText(`-$${fmt(tile.amount)}`, w / 2, 574); }
     }
 
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, w - 8, h - 8);
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 10; ctx.strokeRect(5, 5, w - 10, h - 10);
     const tex = new THREE.CanvasTexture(canvas);
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.encoding = THREE.sRGBEncoding;
@@ -737,12 +834,18 @@
     buildingGroups = new Array(36).fill(null);
     buildingSprings = [];
 
-    const sideMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 });
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.05 });
     state.tiles.forEach((tile) => {
       const c = tileCoords[tile.id];
-      const topMat = new THREE.MeshStandardMaterial({ map: createTileTexture(tile), roughness: 0.36, metalness: 0.03 });
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(c.w, 0.09, c.d), [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
-      mesh.position.set(c.x, 0.045, c.z); mesh.rotation.y = c.rotY; mesh.receiveShadow = true;
+      const topMat = new THREE.MeshStandardMaterial({ map: createTileTexture(tile), roughness: 0.28, metalness: 0.02 });
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(c.w, CONFIG.CARD_HEIGHT, c.d),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+      );
+      mesh.position.set(c.x, CONFIG.CARD_HEIGHT / 2, c.z);
+      mesh.rotation.y = c.rotY;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
       mesh.userData = { kind: "tile", tileId: tile.id };
       boardGroup.add(mesh);
       tileMeshes[tile.id] = mesh;
@@ -764,7 +867,7 @@
   function createLudoPawn3D(colorInt) {
     const group = new THREE.Group();
     const bodyMat = new THREE.MeshPhysicalMaterial({ color: colorInt, roughness: 0.16, metalness: 0.05, clearcoat: 0.9, clearcoatRoughness: 0.1 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf4c430, metalness: 0.88, roughness: 0.2 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf4c430, metalness: 0.85, roughness: 0.2 });
 
     const lathePts = [
       new THREE.Vector2(0.0, 0.00), new THREE.Vector2(0.31, 0.00), new THREE.Vector2(0.31, 0.07),
@@ -800,7 +903,7 @@
     const c = tileCoords[tileId];
     const offsets = [{ dx: -0.34, dz: -0.26 }, { dx: 0.34, dz: -0.26 }, { dx: -0.34, dz: 0.26 }, { dx: 0.34, dz: 0.26 }];
     const off = offsets[playerId % 4];
-    return new THREE.Vector3(c.x + off.dx, 0.09, c.z + off.dz);
+    return new THREE.Vector3(c.x + off.dx, CONFIG.CARD_HEIGHT, c.z + off.dz);
   }
 
   function positionPawnAtTile(playerId, tileId) {
@@ -859,16 +962,16 @@
 
     const c = tileCoords[tileId];
     const group = new THREE.Group();
-    group.position.set(c.x, 0.09, c.z); group.rotation.y = c.rotY;
+    group.position.set(c.x, CONFIG.CARD_HEIGHT, c.z); group.rotation.y = c.rotY;
 
     const rowZ = -c.d / 2 + 0.20;
     for (let i = 0; i < tile.offices; i++) {
-      const officeHut = createPlasticHut3D(0x10b981, false);
+      const officeHut = createPlasticHut3D(0x009e3c, false);
       officeHut.position.set((i - (tile.offices - 1) / 2) * 0.34, 0, rowZ);
       group.add(officeHut);
     }
     if (tile.tower) {
-      const towerHut = createPlasticHut3D(0xdc2626, true);
+      const towerHut = createPlasticHut3D(0xcc0000, true);
       towerHut.position.set(0, 0, tile.offices > 0 ? rowZ + 0.34 : rowZ + 0.05);
       group.add(towerHut);
     }
@@ -897,7 +1000,7 @@
     const layouts = { 1: [p.c], 2: [p.tl, p.br], 3: [p.tl, p.c, p.br], 4: [p.tl, p.tr, p.bl, p.br], 5: [p.tl, p.tr, p.c, p.bl, p.br], 6: [p.tl, p.tr, p.ml, p.mr, p.bl, p.br] };
     layouts[value].forEach(([cx, cy]) => {
       const r = value === 1 ? 30 : 23;
-      ctx.fillStyle = value === 1 ? "#dc2626" : "#0f172a";
+      ctx.fillStyle = value === 1 ? "#cc0000" : "#0f172a";
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(255,255,255,0.28)";
       ctx.beginPath(); ctx.arc(cx - r * 0.25, cy - r * 0.25, r * 0.28, 0, Math.PI * 2); ctx.fill();
@@ -918,8 +1021,8 @@
 
   function buildCenterDicePedestalAndDice() {
     dicePadMaterial = new THREE.MeshPhysicalMaterial({
-      color: PLAYER_COLORS[0].int, roughness: 0.28, metalness: 0.12, clearcoat: 0.65,
-      emissive: new THREE.Color(PLAYER_COLORS[0].int), emissiveIntensity: 0.18,
+      color: PLAYER_COLORS[0].int, roughness: 0.28, metalness: 0.1, clearcoat: 0.65,
+      emissive: new THREE.Color(PLAYER_COLORS[0].int), emissiveIntensity: 0.12,
     });
     const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.62, 0.15, 56), dicePadMaterial);
     baseDisc.position.y = 0.08; baseDisc.receiveShadow = true; baseDisc.castShadow = true; baseDisc.userData = { kind: "dice" };
@@ -927,7 +1030,7 @@
     diceClickZone = baseDisc;
 
     diceGlowRingMat = new THREE.MeshStandardMaterial({
-      color: PLAYER_COLORS[0].int, emissive: new THREE.Color(PLAYER_COLORS[0].int), emissiveIntensity: 0.75, roughness: 0.25,
+      color: PLAYER_COLORS[0].int, emissive: new THREE.Color(PLAYER_COLORS[0].int), emissiveIntensity: 0.55, roughness: 0.25,
     });
     const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.40, 0.045, 16, 60), diceGlowRingMat);
     innerRing.rotation.x = Math.PI / 2; innerRing.position.y = 0.165;
@@ -935,7 +1038,7 @@
 
     const goldRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.58, 0.068, 16, 60),
-      new THREE.MeshStandardMaterial({ color: 0xf4c430, metalness: 0.88, roughness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: 0xf4c430, metalness: 0.85, roughness: 0.2 })
     );
     goldRing.rotation.x = Math.PI / 2; goldRing.position.y = 0.15; goldRing.castShadow = true;
     boardGroup.add(goldRing);
@@ -963,7 +1066,7 @@
     let downX = 0, downY = 0;
     el.canvas.addEventListener("pointerdown", (e) => { downX = e.clientX; downY = e.clientY; });
     el.canvas.addEventListener("pointerup", (e) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 14) return;
       if (state.phase !== "READY_TO_ROLL" || !currentPlayer() || currentPlayer().isAI) return;
       const rect = el.canvas.getBoundingClientRect();
       const mouse = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
@@ -991,11 +1094,11 @@
     if (diceGlowRingMat && dicePadMaterial) {
       if (state.phase === "READY_TO_ROLL") {
         const pulse = 0.5 + 0.5 * Math.sin(nowSec * 4.4);
-        diceGlowRingMat.emissiveIntensity = 0.45 + pulse * 0.78;
-        dicePadMaterial.emissiveIntensity = 0.14 + pulse * 0.18;
+        diceGlowRingMat.emissiveIntensity = 0.35 + pulse * 0.55;
+        dicePadMaterial.emissiveIntensity = 0.08 + pulse * 0.12;
       } else {
-        diceGlowRingMat.emissiveIntensity = 0.25;
-        dicePadMaterial.emissiveIntensity = 0.08;
+        diceGlowRingMat.emissiveIntensity = 0.2;
+        dicePadMaterial.emissiveIntensity = 0.05;
       }
     }
 
@@ -1036,7 +1139,7 @@
       const pawn = pawnMeshes[pawnAnim.playerId];
       pawn.position.set(
         THREE.MathUtils.lerp(pawnAnim.fromPos.x, pawnAnim.toPos.x, ease),
-        0.09 + MathPhy.parabolicArc(u, CONFIG.HOP_HEIGHT),
+        CONFIG.CARD_HEIGHT + MathPhy.parabolicArc(u, CONFIG.HOP_HEIGHT),
         THREE.MathUtils.lerp(pawnAnim.fromPos.z, pawnAnim.toPos.z, ease)
       );
       const sq = MathPhy.hopSquashStretch(u);
@@ -1212,7 +1315,7 @@
     rebuildPawns3D();
     renderHUD();
     fitCameraToBoard();
-    showToast("Tap the colored center dice circle (or press Space) to roll!", "bank");
+    showToast("Tap Roll Dice, the center dice circle, or press Space to roll!", "bank");
   }
 
   function finishActionAndProceed(delayMs = 520) {
@@ -1312,7 +1415,7 @@
     player.pos = 9; player.inDetention = true; state.bonusRollEarned = false; state.doublesStreak = 0;
     positionPawnAtTile(player.id, 9); playSFX("alert"); renderHUD();
     if (player.isAI) { showToast(`${player.name} sent to Detention (${reasonText})!`, "danger"); finishActionAndProceed(750); }
-    else showInfoModal("Sent to Detention (Tile 9)", "Detained", `<p><strong>${player.name}</strong> was sent directly to Detention (${reasonText}). Do not pass START and do not collect $2,000.</p>`, "#dc2626");
+    else showInfoModal("Sent to Detention (Tile 9)", "Detained", `<p><strong>${player.name}</strong> was sent directly to Detention (${reasonText}). Do not pass START and do not collect $2,000.</p>`, "#cc0000");
   }
 
   function handleTileLanding(player, diceTotal) {
@@ -1324,13 +1427,13 @@
       case "gala":
         player.cash += CONFIG.GALA_BONUS; playSFX("cash"); renderHUD();
         if (player.isAI) { showToast(`${player.name} received +$1,000 Networking Gala bonus!`, "good"); finishActionAndProceed(700); }
-        else showInfoModal("Networking Gala Bonus!", "+$1,000", `<p><strong>${player.name}</strong> attended Networking Gala and received <strong>+$1,000</strong> from Central Reserve!</p>`, "#7c3aed");
+        else showInfoModal("Networking Gala Bonus!", "+$1,000", `<p><strong>${player.name}</strong> attended Networking Gala and received <strong>+$1,000</strong> from Central Reserve!</p>`, "#6b21a8");
         break;
       case "resort":
         if (!player.passportSeized) {
           player.cash += CONFIG.RESORT_BONUS; playSFX("cash"); renderHUD();
           if (player.isAI) { showToast(`${player.name} collected +$500 Global Resort perk!`, "good"); finishActionAndProceed(700); }
-          else showInfoModal("Global Resort VIP Stay", "+$500", `<p><strong>${player.name}</strong> checked in with an active Passport and received <strong>+$500</strong>!</p>`, "#0284c7");
+          else showInfoModal("Global Resort VIP Stay", "+$500", `<p><strong>${player.name}</strong> checked in with an active Passport and received <strong>+$500</strong>!</p>`, "#0070c9");
         } else chargeEventFee(player, CONFIG.RESORT_FINE, "Global Resort (Seized Passport Fine)");
         break;
       case "tax": chargeEventFee(player, tile.amount, tile.name); break;
@@ -1435,7 +1538,7 @@
   }
 
   // =========================================================================
-  // 16. STRATEGIC COMPUTER AI (2D6 RISK, SAFETY RESERVE, MONOPOLY BLOCKING)
+  // 16. STRATEGIC COMPUTER AI
   // =========================================================================
   const StrategicAI = {
     estimateForwardRisk(player, fromPos = player.pos) {
@@ -1846,7 +1949,7 @@
 
   function showDetentionModal(player) {
     openModal({
-      title: `Detention (Tile 9) — ${player.name}`, badge: "Detained", headerColor: "#ea580c",
+      title: `Detention (Tile 9) — ${player.name}`, badge: "Detained", headerColor: "#d9480f",
       bodyHTML: `<p><strong>${player.name}</strong> is in Detention. Roll doubles, pay <strong>$1,500</strong> bail, or use your Passport to escape.</p>`,
       actions: [
         { label: "Roll for Doubles", cls: "btn-primary", onClick: () => { closeModal(); state.phase = "READY_TO_ROLL"; rollDice(); } },
@@ -1877,7 +1980,7 @@
 
     openModal({
       title: creditorIdx === null ? "Central Reserve Charge" : `Rent Due to ${creditorName}`, badge: `$${fmt(amount)}`,
-      headerColor: tile ? ZONE_COLORS[tile.zone] : "#dc2626",
+      headerColor: tile ? ZONE_COLORS[tile.zone] : "#cc0000",
       bodyHTML: `<p><strong>${player.name}</strong> owes <strong>$${fmt(amount)}</strong> (${reason}).</p>${extraInfo}`,
       actions,
     });
@@ -1955,8 +2058,14 @@
     renderPlayersStrip();
     updateCenterDiceCircleColor();
     const isBull = state.market === "BULL";
-    el.marketPill.textContent = isBull ? "BULL (+25%)" : "BEAR (-25%)";
-    el.marketPill.classList.toggle("bear", !isBull);
+    if (el.marketPill) {
+      el.marketPill.textContent = isBull ? "BULL (+25%)" : "BEAR (-25%)";
+      el.marketPill.classList.toggle("bear", !isBull);
+    }
+    if (el.btnRollDice) {
+      const p = currentPlayer();
+      el.btnRollDice.disabled = state.phase !== "READY_TO_ROLL" || !p || p.isAI;
+    }
   }
 
   function renderPlayersStrip() {
@@ -1985,6 +2094,7 @@
   });
 
   el.btnStartMatch.addEventListener("click", initGame);
+  if (el.btnRollDice) el.btnRollDice.addEventListener("click", rollDice);
   el.btnOpenBank.addEventListener("click", showBankModal);
   el.btnNewGame.addEventListener("click", openSetupModal);
   el.btnZoomIn.addEventListener("click", () => zoomCamera(0.84));
